@@ -1,0 +1,1041 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Communication | Jemima Kpoh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #122040;
+    --teal: #00c9b1;
+    --teal-dim: #00a693;
+    --gold: #f5c842;
+    --cream: #f8f4ee;
+    --text-light: #cdd6f4;
+    --muted: #7a8fb5;
+    --card-bg: rgba(18, 32, 64, 0.85);
+    --border: rgba(0, 201, 177, 0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+  .profile-img-wrap img {
+    width: 150px;          
+    height: 150px;         
+    border-radius: 50%;    
+    object-fit: cover;     
+    object-position: center top; 
+    border: 2px solid var(--teal); /* Uses your exact teal theme color variable! */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    margin-bottom: 15px;   
+    display: inline-block; 
+}
+
+  /* ── STARS BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 82% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 5%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 22, 40, 0.9);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--teal);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 8vw 4rem;
+    gap: 4rem;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--teal);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span { color: var(--teal); }
+
+  .hero-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-bio {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+  }
+
+  .btn-primary:hover { background: var(--teal-dim); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,201,177,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+  }
+
+  .btn-outline:hover { background: rgba(0,201,177,0.08); transform: translateY(-2px); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .btn-gold:hover { background: #e0b530; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,200,66,0.3); }
+
+  /* Profile Card */
+  .profile-card {
+    flex-shrink: 0;
+    width: 300px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4);
+    animation: floatCard 5s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .profile-img-wrap {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+  }
+
+  .profile-img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #1a3a6e, #0d2d52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--teal);
+    overflow: hidden;
+  }
+
+  .profile-img-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a3a6e 0%, #0d2d52 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--teal);
+  }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .profile-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .profile-badges {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(0,201,177,0.12);
+    color: var(--teal);
+    border: 1px solid rgba(0,201,177,0.25);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 8vw;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--teal); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    margin: 0 8vw;
+  }
+
+  /* ── TOPICS GRID ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .topic-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(8px);
+  }
+
+  .topic-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--teal);
+    box-shadow: 0 16px 40px rgba(0,201,177,0.12);
+  }
+
+  .topic-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .topic-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ── TELEGRAPH DIAGRAM ── */
+  .diagram-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .diagram-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .diagram-subtitle {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  svg.telegraph { width: 100%; max-width: 900px; display: block; margin: 0 auto; }
+
+  /* ── VIDEO SECTION ── */
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  }
+
+  .video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ── INSPIRATION ── */
+  .inspiration-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .quote-block {
+    background: var(--card-bg);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--cream);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .quote-block cite {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+
+  .inspo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .inspo-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.3s;
+  }
+
+  .inspo-item:hover { border-color: var(--teal); }
+
+  .inspo-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+  .inspo-item h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .inspo-item p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── LINKS SECTION ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .link-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s;
+    backdrop-filter: blur(8px);
+  }
+
+  .link-card:hover {
+    border-color: var(--teal);
+    transform: translateX(6px);
+    box-shadow: 0 8px 32px rgba(0,201,177,0.1);
+  }
+
+  .link-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(0,201,177,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .link-card-text h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+
+  .link-card-text p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .link-arrow {
+    margin-left: auto;
+    color: var(--teal);
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .link-card:hover .link-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 22, 40, 0.95);
+    border-top: 1px solid var(--border);
+    padding: 3rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--teal);
+  }
+
+  .footer-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .signup-box {
+    background: linear-gradient(135deg, rgba(0,201,177,0.1), rgba(245,200,66,0.08));
+    border: 1px solid rgba(0,201,177,0.3);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .signup-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .signup-box p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column-reverse; padding: 5rem 6vw 3rem; gap: 2rem; }
+    .profile-card { width: 100%; max-width: 320px; margin: 0 auto; }
+    .inspiration-wrap { grid-template-columns: 1fr; }
+    nav { padding: 0 4vw; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.78rem; }
+  }
+
+  /* pulse dot */
+  .pulse {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-right: 0.5rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">Jemima <span>Kpoh</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#telegraph">Telegraph</a></li>
+    <li><a href="#video">Media</a></li>
+    <li><a href="#inspiration">Inspiration</a></li>
+    <li><a href="#links">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO / ABOUT ── -->
+<section class="hero" id="about">
+  <div class="hero-text fade-in">
+    <div class="hero-eyebrow">Data Communication Portfolio</div>
+    <h1>Jemima<br><span>Kpoh</span></h1>
+    <div class="hero-sub"><span class="pulse"></span>ID: PUIT/24210033</div>
+    <p class="hero-bio">
+      Jemima Kpoh is a bright and driven IT student with a remarkable ability to grasp complex technical concepts and make them feel accessible. Known for her intellectual curiosity and dedication, she approaches every subject — from cryptography to satellite systems — with precision and passion. Jemima is not just a student of technology; she is a future architect of the networks that will connect tomorrow's world.
+    </p>
+    <div class="hero-actions">
+      <a href="#topics" class="btn btn-primary">Explore Topics</a>
+      <a href="DATA_COMM_PUIT24210033.pdf" target="_blank" class="btn btn-outline">📄 Data Communication Assignment ↗</a>
+    </div>
+  </div>
+
+  <div class="profile-card fade-in">
+    <div class="profile-img-wrap">
+      <div class="profile-img">
+        <div class="profile-img-inner"><img src="J.M.jpeg" alt="Jemima Kpoh"></div>
+      </div>
+    </div>
+    <div class="profile-name">Jemima Kpoh</div>
+    <div class="profile-id">PUIT/24210033</div>
+    <div class="profile-badges">
+      <span class="badge">IT Student</span>
+      <span class="badge">Networks</span>
+      <span class="badge">Satellites</span>
+      <span class="badge">Encryption</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TOPICS ── -->
+<section id="topics">
+  <div class="section-label fade-in">What I Studied</div>
+  <div class="section-title fade-in">Data Communication — <span>Core Topics</span></div>
+
+  <div class="topics-grid">
+    <div class="topic-card fade-in">
+      <div class="topic-icon">🛰️</div>
+      <h3>Satellite Communication</h3>
+      <p>Explored how satellites in LEO, MEO, and GEO orbits relay data across continents. Studied orbital mechanics, signal propagation delays, uplink/downlink frequencies, and the emerging integration of satellite systems with 6G networks for global coverage.</p>
+    </div>
+    <div class="topic-card fade-in">
+      <div class="topic-icon">📡</div>
+      <h3>Telegraph Systems</h3>
+      <p>Investigated the birth of long-distance communication through electrical telegraphy. Understood how Morse code, electromagnetic pulses, and relay stations formed humanity's first digital network — laying the groundwork for modern data communication protocols.</p>
+    </div>
+    <div class="topic-card fade-in">
+      <div class="topic-icon">🔐</div>
+      <h3>Data Encryption</h3>
+      <p>Studied symmetric and asymmetric encryption algorithms including AES, RSA, and Diffie-Hellman key exchange. Learned how cryptographic hashing, digital signatures, and PKI secure data in transit across public and private networks.</p>
+    </div>
+    <div class="topic-card fade-in">
+      <div class="topic-icon">🌐</div>
+      <h3>Computer Networking</h3>
+      <p>Covered the OSI and TCP/IP models, routing protocols (OSPF, BGP), IP addressing, subnetting, and switching. Examined how data packets traverse complex topologies and how QoS mechanisms ensure reliable transmission.</p>
+    </div>
+    <div class="topic-card fade-in">
+      <div class="topic-icon">📶</div>
+      <h3>Wireless Communication</h3>
+      <p>Analyzed the evolution from 2G to 5G/6G cellular systems, OFDMA modulation, MIMO antenna arrays, and spectrum management. Explored how beamforming and AI-driven resource allocation optimize wireless link performance.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TELEGRAPH DIAGRAM ── -->
+<section id="telegraph">
+  <div class="section-label fade-in">Historical Technology</div>
+  <div class="section-title fade-in">The Electric <span>Telegraph</span></div>
+
+  <div class="diagram-wrap fade-in">
+    <div class="diagram-title">How a Telegraph System Works</div>
+    <div class="diagram-subtitle">A simplified schematic of a single-wire Morse telegraph circuit (c. 1850s)</div>
+
+    <svg class="telegraph" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+      <!-- Background grid -->
+      <defs>
+        <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(0,201,177,0.05)" stroke-width="0.5"/>
+        </pattern>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#00c9b1"/>
+        </marker>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="900" height="360" fill="url(#grid)" rx="12"/>
+
+      <!-- SENDER STATION -->
+      <rect x="30" y="80" width="160" height="200" rx="10" fill="rgba(18,32,64,0.9)" stroke="rgba(0,201,177,0.4)" stroke-width="1.5"/>
+      <text x="110" y="105" text-anchor="middle" fill="#00c9b1" font-size="11" font-weight="600" letter-spacing="1">SENDER STATION</text>
+
+      <!-- Battery (sender) -->
+      <text x="110" y="135" text-anchor="middle" fill="#7a8fb5" font-size="9">Battery</text>
+      <line x1="80" y1="140" x2="140" y2="140" stroke="#f5c842" stroke-width="2"/>
+      <line x1="88" y1="148" x2="132" y2="148" stroke="#f5c842" stroke-width="1.5"/>
+      <line x1="80" y1="156" x2="140" y2="156" stroke="#f5c842" stroke-width="2"/>
+      <line x1="88" y1="164" x2="132" y2="164" stroke="#f5c842" stroke-width="1.5"/>
+      <line x1="110" y1="164" x2="110" y2="182" stroke="#f5c842" stroke-width="1.5"/>
+
+      <!-- Morse Key -->
+      <text x="110" y="200" text-anchor="middle" fill="#7a8fb5" font-size="9">Morse Key (Switch)</text>
+      <rect x="75" y="205" width="70" height="18" rx="4" fill="rgba(0,201,177,0.15)" stroke="#00c9b1" stroke-width="1.5" filter="url(#glow)"/>
+      <circle cx="88" cy="214" r="4" fill="#00c9b1" opacity="0.6"/>
+      <rect x="93" y="210" width="42" height="8" rx="2" fill="#00c9b1" opacity="0.3"/>
+      <circle cx="128" cy="214" r="4" fill="#00c9b1" opacity="0.6"/>
+
+      <!-- Wire from key -->
+      <line x1="110" y1="223" x2="110" y2="248" stroke="#00c9b1" stroke-width="1.5"/>
+      <text x="110" y="265" text-anchor="middle" fill="#7a8fb5" font-size="9">Ground (Earth)</text>
+      <line x1="90" y1="260" x2="130" y2="260" stroke="#cdd6f4" stroke-width="1.5"/>
+      <line x1="96" y1="266" x2="124" y2="266" stroke="#cdd6f4" stroke-width="1"/>
+      <line x1="102" y1="272" x2="118" y2="272" stroke="#cdd6f4" stroke-width="0.8"/>
+
+      <!-- WIRE LINE with poles -->
+      <!-- Ground wire -->
+      <line x1="190" y1="214" x2="710" y2="214" stroke="#00c9b1" stroke-width="2.5" stroke-dasharray="6,3" filter="url(#glow)" marker-end="url(#arrow)"/>
+
+      <!-- Telegraph poles -->
+      <!-- Pole 1 -->
+      <line x1="280" y1="100" x2="280" y2="300" stroke="#8b6914" stroke-width="6" stroke-linecap="round"/>
+      <line x1="252" y1="120" x2="308" y2="120" stroke="#6b4f0e" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="260" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <circle cx="300" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <line x1="260" y1="117" x2="260" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="300" y1="117" x2="300" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="260" y1="117" x2="300" y2="117" stroke="#00c9b1" stroke-width="1.5"/>
+      <text x="280" y="315" text-anchor="middle" fill="#7a8fb5" font-size="9">Pole 1</text>
+
+      <!-- Pole 2 -->
+      <line x1="450" y1="100" x2="450" y2="300" stroke="#8b6914" stroke-width="6" stroke-linecap="round"/>
+      <line x1="422" y1="120" x2="478" y2="120" stroke="#6b4f0e" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="430" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <circle cx="470" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <line x1="430" y1="117" x2="430" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="470" y1="117" x2="470" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="430" y1="117" x2="470" y2="117" stroke="#00c9b1" stroke-width="1.5"/>
+      <text x="450" y="315" text-anchor="middle" fill="#7a8fb5" font-size="9">Pole 2</text>
+
+      <!-- Pole 3 -->
+      <line x1="620" y1="100" x2="620" y2="300" stroke="#8b6914" stroke-width="6" stroke-linecap="round"/>
+      <line x1="592" y1="120" x2="648" y2="120" stroke="#6b4f0e" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="600" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <circle cx="640" cy="117" r="5" fill="#4a3a20" stroke="#8b6914" stroke-width="1"/>
+      <line x1="600" y1="117" x2="600" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="640" y1="117" x2="640" y2="214" stroke="#00c9b1" stroke-width="1.5"/>
+      <line x1="600" y1="117" x2="640" y2="117" stroke="#00c9b1" stroke-width="1.5"/>
+      <text x="620" y="315" text-anchor="middle" fill="#7a8fb5" font-size="9">Pole 3</text>
+
+      <!-- SIGNAL LABEL -->
+      <rect x="350" y="185" width="100" height="22" rx="4" fill="rgba(245,200,66,0.15)" stroke="rgba(245,200,66,0.4)" stroke-width="1"/>
+      <text x="400" y="200" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="600">⚡ SIGNAL</text>
+
+      <!-- Morse dots & dashes illustration -->
+      <text x="400" y="240" text-anchor="middle" fill="#00c9b1" font-size="13" letter-spacing="3" filter="url(#glow)">·−  ·−·  −</text>
+      <text x="400" y="255" text-anchor="middle" fill="#7a8fb5" font-size="8">"A R T" in Morse Code</text>
+
+      <!-- RECEIVER STATION -->
+      <rect x="710" y="80" width="160" height="200" rx="10" fill="rgba(18,32,64,0.9)" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+      <text x="790" y="105" text-anchor="middle" fill="#f5c842" font-size="11" font-weight="600" letter-spacing="1">RECEIVER STATION</text>
+
+      <!-- Sounder/Electromagnet -->
+      <text x="790" y="130" text-anchor="middle" fill="#7a8fb5" font-size="9">Electromagnet Sounder</text>
+      <rect x="760" y="135" width="60" height="40" rx="5" fill="rgba(245,200,66,0.1)" stroke="#f5c842" stroke-width="1.5"/>
+      <line x1="770" y1="148" x2="780" y2="148" stroke="#f5c842" stroke-width="2"/>
+      <line x1="800" y1="148" x2="810" y2="148" stroke="#f5c842" stroke-width="2"/>
+      <ellipse cx="790" cy="148" rx="10" ry="5" fill="none" stroke="#f5c842" stroke-width="1.5"/>
+      <ellipse cx="790" cy="155" rx="10" ry="5" fill="none" stroke="#f5c842" stroke-width="1.5"/>
+
+      <!-- Clapper arm -->
+      <line x1="760" y1="185" x2="820" y2="185" stroke="#f5c842" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="780" cy="185" r="4" fill="#f5c842"/>
+      <text x="790" y="205" text-anchor="middle" fill="#7a8fb5" font-size="9">Armature Lever</text>
+
+      <!-- Paper tape roll -->
+      <ellipse cx="790" cy="232" rx="18" ry="8" fill="rgba(248,244,238,0.1)" stroke="rgba(248,244,238,0.4)" stroke-width="1"/>
+      <line x1="772" y1="232" x2="808" y2="232" stroke="rgba(248,244,238,0.4)" stroke-width="0.5"/>
+      <line x1="776" y1="228" x2="804" y2="228" stroke="rgba(248,244,238,0.3)" stroke-width="0.5"/>
+      <text x="790" y="252" text-anchor="middle" fill="#7a8fb5" font-size="9">Paper Tape Output</text>
+
+      <!-- Ground receiver -->
+      <line x1="790" y1="265" x2="790" y2="272" stroke="#cdd6f4" stroke-width="1.5"/>
+      <line x1="775" y1="272" x2="805" y2="272" stroke="#cdd6f4" stroke-width="1.5"/>
+      <line x1="780" y1="278" x2="800" y2="278" stroke="#cdd6f4" stroke-width="1"/>
+      <line x1="785" y1="284" x2="795" y2="284" stroke="#cdd6f4" stroke-width="0.8"/>
+
+      <!-- Labels -->
+      <text x="450" y="345" text-anchor="middle" fill="#7a8fb5" font-size="10">Samuel Morse's invention (1837) — first electrical long-distance communication system</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── VIDEO ── -->
+<section id="video">
+  <div class="section-label fade-in">Learning Media</div>
+  <div class="section-title fade-in">Watch: Data <span>Communication Explained</span></div>
+
+  <div class="video-container fade-in">
+    <iframe
+      src="https://www.youtube.com/embed/3QhU9jd03a0"
+      title="Data Communication and Networking"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p style="margin-top:1rem; font-size:0.82rem; color:var(--muted); text-align:center;">
+    📺 Video plays directly in this tab. Topic: Data Communication Fundamentals & Networking
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INSPIRATION ── -->
+<section id="inspiration">
+  <div class="section-label fade-in">What Drives Me</div>
+  <div class="section-title fade-in">What <span>Inspires Me</span></div>
+
+  <div class="inspiration-wrap">
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div class="quote-block fade-in">
+        <blockquote>"The internet is the world's largest library. It's just that all the books are on the floor."</blockquote>
+        <cite>— John Allen Paulos</cite>
+      </div>
+      <div class="quote-block fade-in">
+        <blockquote>"We are living in a world absolutely dependent on communication, yet, in which every new communication is a potential for misunderstanding."</blockquote>
+        <cite>— Werner Heisenberg</cite>
+      </div>
+      <div class="quote-block fade-in">
+        <blockquote>"Satellites have no regard for international boundaries."</blockquote>
+        <cite>— Arthur C. Clarke</cite>
+      </div>
+    </div>
+
+    <div class="inspo-list">
+      <div class="inspo-item fade-in">
+        <div class="inspo-icon">🌍</div>
+        <div>
+          <h4>Connecting the Unconnected</h4>
+          <p>Billions of people still lack reliable internet. Learning about satellite communication and networking inspires me to work toward bridging that digital divide.</p>
+        </div>
+      </div>
+      <div class="inspo-item fade-in">
+        <div class="inspo-icon">🔒</div>
+        <div>
+          <h4>Security in a Vulnerable World</h4>
+          <p>Encryption is the silent guardian of our digital lives. The elegance of mathematics protecting private messages across the globe is deeply inspiring.</p>
+        </div>
+      </div>
+      <div class="inspo-item fade-in">
+        <div class="inspo-icon">📜</div>
+        <div>
+          <h4>Standing on Giants' Shoulders</h4>
+          <p>From Morse and Bell to Vint Cerf and Tim Berners-Lee — studying communication history shows me how far we've come and how much further we can go.</p>
+        </div>
+      </div>
+      <div class="inspo-item fade-in">
+        <div class="inspo-icon">🚀</div>
+        <div>
+          <h4>The Future of 6G & AI Networks</h4>
+          <p>Autonomous, AI-driven satellite networks represent the frontier of my field. Knowing I am studying the building blocks of tomorrow's infrastructure keeps me motivated.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── LINKS ── -->
+<section id="links">
+  <div class="section-label fade-in">Useful Resources</div>
+  <div class="section-title fade-in">Important <span>Links & References</span></div>
+
+  <div class="links-grid">
+    <a href="DATA_COMM_PUIT24210033.pdf" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">📄</div>
+      <div class="link-card-text">
+        <h4>Data Communication Assignment</h4>
+        <p>Opens in a new tab — full submission document</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=3QhU9jd03a0" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">▶️</div>
+      <div class="link-card-text">
+        <h4>YouTube: Data Communication Video</h4>
+        <p>Watch the full educational video on YouTube</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://www.netacad.com/cisco-packet-tracer" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">🌐</div>
+      <div class="link-card-text">
+        <h4>Cisco Packet Tracer</h4>
+        <p>official download portal and interactive simulation tool</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://www.itu.int/en/ITU-R/space/Pages/default.aspx" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">🛰️</div>
+      <div class="link-card-text">
+        <h4>ITU: Space Radio Communication</h4>
+        <p>International standards for satellite systems</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:the-internet" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">📚</div>
+      <div class="link-card-text">
+        <h4>Khan Academy: The Internet</h4>
+        <p>Free learning resources on networking & communication</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://cryptography.io/en/latest/" target="_blank" class="link-card fade-in">
+      <div class="link-card-icon">🔐</div>
+      <div class="link-card-text">
+        <h4>Cryptography Docs</h4>
+        <p>Technical reference for encryption algorithms</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SIGN UP ── -->
+<section id="signup" style="padding-top: 2rem;">
+  <div class="signup-box fade-in">
+    <h3>🌍 One Million Coders</h3>
+    <p>Join the movement — sign up for the Web Development track and be part of the next generation of African tech leaders.</p>
+    <a href="https://www.1millioncoders.africa" target="_blank" class="btn btn-gold" style="font-size:0.95rem; padding:0.85rem 2.5rem;">
+      Sign Up for Web Development →
+    </a>
+    <p style="margin-top:1.2rem; font-size:0.78rem; color:var(--muted);">Opens the One Million Coders registration page in a new tab</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">Jemima Kpoh</div>
+    <div class="footer-note" style="margin-top:0.4rem;">ID: PUIT/24210033 · Data Communication Portfolio</div>
+  </div>
+  <div class="footer-note" style="text-align:right;">
+    Built with care · Semester Project · 2026<br>
+    <span style="color:var(--teal);">Data Communication Course</span>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.dataset.delay = i % 5;
+    observer.observe(el);
+    });
+    </script>
+</body>
+</html>
